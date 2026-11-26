@@ -1,0 +1,124 @@
+---
+/*
+  Encabezado flotante estilo píldora con menú hamburguesa y navegación accesible.
+*/
+import Boton from "./ui/Boton.astro";
+---
+
+<header class="fixed top-4 left-1/2 z-50 w-[92%] max-w-6xl -translate-x-1/2 animate-fade-in-up">
+  <nav
+    aria-label="Navegación principal"
+    class="flex items-center justify-between rounded-full border-2 border-tinta bg-blanco/90 px-6 py-3 shadow-duro backdrop-blur-md transition-all duration-300"
+  >
+    <a
+      href="/"
+      class="text-2xl font-extrabold tracking-tight text-tinta transition-opacity hover:opacity-80"
+      aria-label="eos. inicio"
+    >
+      eos<span class="text-acento">.</span>
+    </a>
+
+    <div class="hidden items-center gap-7 text-sm font-bold text-tinta md:flex">
+      <a href="/#productos" class="transition-colors hover:text-acento">
+        Productos
+      </a>
+      <a href="/#mists" class="transition-colors hover:text-acento">
+        Body Mists
+      </a>
+      <a href="/ingredientes" class="transition-colors hover:text-acento">
+        Ingredientes
+      </a>
+      <a href="/nosotros" class="transition-colors hover:text-acento">
+        Nosotros
+      </a>
+    </div>
+
+    <div class="hidden md:block">
+      <Boton href="/#productos" variant="primary">
+        Comprar
+      </Boton>
+    </div>
+
+    <button
+      id="menu-btn"
+      type="button"
+      class="flex h-10 w-10 items-center justify-center rounded-full border border-tinta/20 bg-petalo text-tinta transition hover:bg-acento/20 md:hidden"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      aria-label="Abrir o cerrar menú"
+    >
+      <svg class="h-6 w-6 stroke-current" fill="none" viewBox="0 0 24 24">
+        <path
+          id="icon-bars"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M4 6h16M4 12h16M4 18h16"
+        ></path>
+        <path
+          id="icon-close"
+          class="hidden"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M6 18L18 6M6 6l12 12"
+        ></path>
+      </svg>
+    </button>
+  </nav>
+
+  <div
+    id="mobile-menu"
+    class="mt-3 hidden rounded-3xl border-2 border-tinta bg-blanco/95 p-6 shadow-duro backdrop-blur-md md:hidden"
+  >
+    <nav
+      aria-label="Navegación móvil"
+      class="flex flex-col items-center gap-4 text-center text-base font-bold text-tinta"
+    >
+      <a href="/#productos" class="mobile-nav-link block py-2 transition hover:text-acento">
+        Productos
+      </a>
+      <a href="/#mists" class="mobile-nav-link block py-2 transition hover:text-acento">
+        Body Mists
+      </a>
+      <a href="/ingredientes" class="mobile-nav-link block py-2 transition hover:text-acento">
+        Ingredientes
+      </a>
+      <a href="/nosotros" class="mobile-nav-link block py-2 transition hover:text-acento">
+        Nosotros
+      </a>
+      <div class="pt-2">
+        <Boton href="/#productos" variant="primary">
+          Comprar
+        </Boton>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const menuBtn = document.getElementById("menu-btn");
+  const mobileMenu = document.getElementById("mobile-menu");
+  const iconBars = document.getElementById("icon-bars");
+  const iconClose = document.getElementById("icon-close");
+  const mobileLinks = document.querySelectorAll(".mobile-nav-link");
+
+  if (menuBtn && mobileMenu) {
+    menuBtn.addEventListener("click", () => {
+      const isExpanded = menuBtn.getAttribute("aria-expanded") === "true";
+      menuBtn.setAttribute("aria-expanded", String(!isExpanded));
+      mobileMenu.classList.toggle("hidden");
+      iconBars?.classList.toggle("hidden");
+      iconClose?.classList.toggle("hidden");
+    });
+
+    mobileLinks.forEach((link) => {
+      link.addEventListener("click", () => {
+        mobileMenu.classList.add("hidden");
+        menuBtn.setAttribute("aria-expanded", "false");
+        iconBars?.classList.remove("hidden");
+        iconClose?.classList.add("hidden");
+      });
+    });
+  }
+</script>

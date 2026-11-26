@@ -1,0 +1,114 @@
+---
+/*
+  Catálogo de Cremas Ultra Hidratantes (473 ml).
+  Utiliza Seccion, Boton y las imágenes de src/assets/.
+*/
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+import Seccion from "./ui/Seccion.astro";
+import Boton from "./ui/Boton.astro";
+
+import cremaVanilla from "../assets/crema1.jpeg";
+import cremaCoconut from "../assets/crema2.jpeg";
+import cremaPomegranate from "../assets/crema3.jpeg";
+
+interface Producto {
+  id: string;
+  nombre: string;
+  aroma: string;
+  descripcion: string;
+  tamano: string;
+  destacado?: string;
+  badgeBg?: string;
+  imagen: ImageMetadata;
+}
+
+const coleccion: Producto[] = [
+  {
+    id: "vanilla-cashmere",
+    nombre: "Vanilla Cashmere",
+    aroma: "VAINILLA BATIDA, CARAMELO Y ALMIZCLE SUAVE",
+    descripcion:
+      "Nutrición intensa las 24 horas con manteca de karité silvestre y aceite de jojoba. Deja la piel irresistiblemente suave.",
+    tamano: "473 ml",
+    destacado: "Favorito de la comunidad",
+    badgeBg: "bg-lavanda",
+    imagen: cremaVanilla,
+  },
+  {
+    id: "coconut-waters",
+    nombre: "Coconut Waters",
+    aroma: "AGUA DE COCO CREMOSA Y FLOR DE HIBISCO",
+    descripcion:
+      "Sensación ligera y refrescante de absorción instantánea. Hidrata profundamente sin sensación grasosa en la piel.",
+    tamano: "473 ml",
+    imagen: cremaCoconut,
+  },
+  {
+    id: "pomegranate-raspberry",
+    nombre: "Pomegranate Raspberry",
+    aroma: "GRANADA DULCE Y FRAMBUESAS SILVESTRES",
+    descripcion:
+      "Fórmula revitalizante cargada de antioxidantes naturales para renovar la luminosidad y elasticidad de la piel seca.",
+    tamano: "473 ml",
+    destacado: "Edición especial",
+    badgeBg: "bg-petalo",
+    imagen: cremaPomegranate,
+  },
+];
+---
+
+<Seccion id="productos" etiqueta="Colección Corporal" titulo="Cremas Ultra Hidratantes">
+  <p class="max-w-2xl text-base text-gris-topo md:text-lg">
+    Elaboradas con manteca de karité 100% natural de origen sostenible para brindar 24 horas de hidratación continua y aromas envolventes.
+  </p>
+
+  <div class="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+    {
+      coleccion.map((producto) => (
+        <article class="card-hover flex flex-col justify-between rounded-3xl border-3 border-tinta bg-blanco p-6 shadow-duro">
+          <div>
+            <div class="relative overflow-hidden rounded-2xl border-2 border-tinta bg-hueso p-4">
+              {producto.destacado && (
+                <span
+                  class:list={[
+                    "absolute top-3 left-3 rounded-full border border-tinta px-3 py-1 text-xs font-bold text-tinta",
+                    producto.badgeBg ?? "bg-acento",
+                  ]}
+                >
+                  {producto.destacado}
+                </span>
+              )}
+              <Image
+                src={producto.imagen}
+                alt={`Frasco de crema corporal eos ${producto.nombre}`}
+                class="block h-52 w-full object-contain"
+              />
+            </div>
+
+            <div class="mt-6">
+              <p class="text-xs font-bold tracking-wider text-gris-topo uppercase">
+                {producto.aroma}
+              </p>
+              <h3 class="mt-2 text-2xl font-bold tracking-tight text-tinta">
+                {producto.nombre}
+              </h3>
+              <p class="mt-3 text-sm leading-relaxed text-gris-topo">
+                {producto.descripcion}
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-8 flex items-center justify-between border-t border-tinta/10 pt-5">
+            <span class="text-xs font-bold text-gris-topo">
+              {producto.tamano}
+            </span>
+            <Boton href={`#${producto.id}`} variant="primary">
+              Comprar
+            </Boton>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</Seccion>

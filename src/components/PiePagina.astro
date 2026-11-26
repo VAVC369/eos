@@ -1,0 +1,52 @@
+---
+/*
+  Pie de página global con los 7 tokens y tipografía Nunito.
+*/
+---
+
+<footer class="border-t-3 border-tinta bg-tinta text-hueso">
+  <div class="mx-auto max-w-7xl px-6 py-14 md:py-20">
+    <div class="grid grid-cols-1 gap-10 md:grid-cols-4">
+      <div class="md:col-span-2">
+        <a href="/" class="text-3xl font-extrabold tracking-tight text-hueso">
+          eos<span class="text-acento">.</span>
+        </a>
+        <p class="mt-4 max-w-md text-sm leading-relaxed text-hueso/80">
+          Evolution of Smooth. Creemos en el cuidado que se siente bien, con ingredientes 100% naturales, cosechas éticas y fórmulas limpias para transformar tu rutina diaria en un momento de alegría.
+        </p>
+        <span class="mt-4 inline-block rounded-full bg-acento/20 px-3 py-1 text-xs font-bold text-acento">
+          🐰 Certificado Leaping Bunny Cruelty-Free
+        </span>
+      </div>
+
+      <div>
+        <p class="text-xs font-bold tracking-widest text-acento uppercase">
+          Navegación
+        </p>
+        <ul class="mt-4 flex flex-col gap-2.5 text-sm font-semibold">
+          <li><a href="/#productos" class="transition hover:text-acento">Cremas Corporales</a></li>
+          <li><a href="/#mists" class="transition hover:text-acento">Body Mists</a></li>
+          <li><a href="/ingredientes" class="transition hover:text-acento">Ingredientes Naturales</a></li>
+          <li><a href="/nosotros" class="transition hover:text-acento">Sobre Nosotros</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="text-xs font-bold tracking-widest text-acento uppercase">
+          Compromiso
+        </p>
+        <ul class="mt-4 flex flex-col gap-2.5 text-sm font-semibold text-hueso/80">
+          <li>Karité 100% Sostenible</li>
+          <li>Sin parabenos ni ftalatos</li>
+          <li>Hipoalergénico y dermatológico</li>
+          <li>Envases ergonómicos suaves</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-hueso/15 pt-8 text-xs text-hueso/60 sm:flex-row">
+      <p>© {new Date().getFullYear()} eos (Evolution of Smooth). Todos los derechos reservados.</p>
+      <p>Diseñado con Astro y Tailwind CSS.</p>
+    </div>
+  </div>
+</footer>

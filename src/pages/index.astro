@@ -1,0 +1,19 @@
+---
+/*
+  Página de inicio (ruta "/").
+  Una página solo importa el Layout y ordena las secciones.
+*/
+import Layout from "../layouts/Layout.astro";
+import Portada from "../components/Portada.astro";
+import Productos from "../components/Productos.astro";
+import BodyMist from "../components/BodyMist.astro";
+---
+
+<Layout
+  title="eos - Suavidad natural | Cremas Corporales y Fragancias"
+  description="Descubre las cremas corporales ultra hidratantes y brumas refrescantes de eos con manteca de karité 100% natural."
+>
+  <Portada />
+  <Productos />
+  <BodyMist />
+</Layout>

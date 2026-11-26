@@ -1,0 +1,194 @@
+---
+/*
+  Página de Ingredientes Estrella de eos.
+  Título, meta descripción y los 4 pilares con la imagen ingredienteseos.jpeg.
+*/
+import Layout from "../layouts/Layout.astro";
+import Boton from "../components/ui/Boton.astro";
+import { Image } from "astro:assets";
+
+import fotoHero from "../assets/ingredienteseos.jpeg";
+
+const seoTitle = "Ingredientes Naturales | eos. Cuidado Corporal";
+const seoDescription =
+  "Descubre eos: cremas corporales y body mists con manteca de karité 100% natural. Hidratación profunda por 24 horas y aromas envolventes para una piel suave.";
+
+interface Ingrediente {
+  nombre: string;
+  origen: string;
+  beneficio: string;
+  descripcion: string;
+  badgeBg: string;
+  icono: string;
+}
+
+const ingredientes: Ingrediente[] = [
+  {
+    nombre: "Manteca de Karité 100% Natural",
+    origen: "Cosecha silvestre y sostenible en África Occidental",
+    beneficio: "24h de hidratación continua",
+    descripcion:
+      "Rica en antioxidantes y ácidos grasos esenciales. Se funde al contacto con la temperatura corporal para sellar la humedad, reparar la barrera cutánea y prevenir la resequedad profunda.",
+    badgeBg: "bg-lavanda",
+    icono: "🌰",
+  },
+  {
+    nombre: "Aceite de Argán y Jojoba",
+    origen: "Prensado vegetal puro en frío",
+    beneficio: "Elasticidad y rápida absorción",
+    descripcion:
+      "Su estructura lipídica es extraordinariamente afín a la piel. Nutre intensamente sin obstruir los poros ni dejar sensación grasa, devolviendo tersura y un brillo saludable.",
+    badgeBg: "bg-petalo",
+    icono: "🌿",
+  },
+  {
+    nombre: "Manteca de Cacao Pura",
+    origen: "Cultivo ético y orgánico",
+    beneficio: "Escudo protector antioxidante",
+    descripcion:
+      "Un emoliente denso y aterciopelado que crea una película protectora frente a los cambios de clima y la contaminación, reteniendo el agua celular durante todo el día.",
+    badgeBg: "bg-petalo",
+    icono: "🍫",
+  },
+  {
+    nombre: "Aceites Esenciales Botánicos",
+    origen: "Destilación botánica natural",
+    beneficio: "Regeneración celular y aroma puro",
+    descripcion:
+      "Cargados de vitaminas A, C y E que calman la piel sensible o expuesta al frío, aliviando la sensación de tirantez y aportando aromas envolventes sin fragancias artificiales pesadas.",
+    badgeBg: "bg-lavanda",
+    icono: "🥑",
+  },
+];
+---
+
+<Layout title={seoTitle} description={seoDescription}>
+  <!-- Encabezado con el único H1 de la página -->
+  <section class="border-b-3 border-tinta animate-fade-in-up">
+    <div class="mx-auto max-w-7xl px-6 pt-32 pb-16 md:pt-40 md:pb-24">
+      <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        <div class="flex flex-col items-start gap-6 text-left">
+          <span
+            class="inline-block rounded-full border border-acento/30 bg-petalo px-4 py-1.5 text-xs font-bold tracking-wide text-tinta shadow-sm md:text-sm"
+          >
+            🌱 Belleza Limpia & Consciente
+          </span>
+
+          <h1 class="text-4xl leading-[1.15] font-extrabold tracking-tight text-tinta sm:text-5xl lg:text-6xl">
+            Ingredientes Naturales que Nutren tu Piel
+          </h1>
+
+          <p class="max-w-xl text-base leading-relaxed text-gris-topo sm:text-lg">
+            Formulamos con mantecas y aceites botánicos puros de origen ético. Cada ingrediente cumple una función específica para proteger y consentir tu cuerpo día tras día.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <Boton href="/#productos" variant="primary">
+              Ver Colección de Cremas
+            </Boton>
+          </div>
+        </div>
+
+        <div class="relative flex items-center justify-center">
+          <div
+            class="absolute -z-10 h-72 w-72 -translate-y-4 transform rounded-full bg-lavanda/40 blur-3xl sm:h-96 sm:w-96"
+          >
+          </div>
+
+          <div
+            class="card-hover relative overflow-hidden rounded-[2.5rem] border-3 border-tinta bg-blanco shadow-duro"
+          >
+            <Image
+              src={fotoHero}
+              alt="Ingredientes naturales y fórmulas hidratantes de eos"
+              class="block h-auto max-h-125 w-full object-cover"
+              loading="eager"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cuadrícula responsive de 4 ingredientes (1 columna 360px, 2 columnas 768px y 1280px) -->
+  <section class="border-b-3 border-tinta">
+    <div class="mx-auto max-w-7xl px-6 py-20 md:py-28">
+      <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
+        {
+          ingredientes.map((item) => (
+            <article class="card-hover flex flex-col justify-between rounded-3xl border-3 border-tinta bg-blanco p-6 shadow-duro sm:p-8">
+              <div>
+                <div class="flex items-center justify-between">
+                  <span class="flex h-14 w-14 items-center justify-center rounded-2xl border-2 border-tinta bg-hueso text-2xl shadow-sm" aria-hidden="true">
+                    {item.icono}
+                  </span>
+                  <span
+                    class:list={[
+                      "rounded-full border border-tinta px-3 py-1 text-xs font-bold text-tinta",
+                      item.badgeBg,
+                    ]}
+                  >
+                    {item.beneficio}
+                  </span>
+                </div>
+
+                <div class="mt-6">
+                  <p class="text-xs font-bold tracking-wider text-gris-topo uppercase">
+                    {item.origen}
+                  </p>
+                  <h2 class="mt-2 text-2xl font-bold tracking-tight text-tinta">
+                    {item.nombre}
+                  </h2>
+                  <p class="mt-3 text-sm leading-relaxed text-gris-topo sm:text-base">
+                    {item.descripcion}
+                  </p>
+                </div>
+              </div>
+
+              <div class="mt-8 border-t border-tinta/10 pt-4 text-xs font-bold text-gris-topo">
+                ✓ Dermatológicamente probado • Hipoalergénico
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Estándar eos de 4 garantías -->
+  <section class="border-b-3 border-tinta bg-blanco">
+    <div class="mx-auto max-w-5xl px-6 py-16 text-center md:py-24">
+      <p class="text-xs font-bold tracking-widest text-acento uppercase">
+        Garantía eos
+      </p>
+      <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-tinta md:text-5xl">
+        Compromiso de Pureza Total
+      </h2>
+
+      <div class="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-4">
+        <div class="rounded-2xl border-2 border-tinta bg-hueso p-5 text-center shadow-duro">
+          <p class="text-2xl font-extrabold text-tinta">0%</p>
+          <p class="mt-1 text-xs font-bold text-gris-topo">Parabenos</p>
+        </div>
+        <div class="rounded-2xl border-2 border-tinta bg-hueso p-5 text-center shadow-duro">
+          <p class="text-2xl font-extrabold text-tinta">0%</p>
+          <p class="mt-1 text-xs font-bold text-gris-topo">Ftalatos</p>
+        </div>
+        <div class="rounded-2xl border-2 border-tinta bg-hueso p-5 text-center shadow-duro">
+          <p class="text-2xl font-extrabold text-tinta">0%</p>
+          <p class="mt-1 text-xs font-bold text-gris-topo">Gluten</p>
+        </div>
+        <div class="rounded-2xl border-2 border-tinta bg-hueso p-5 text-center shadow-duro">
+          <p class="text-2xl font-extrabold text-tinta">100%</p>
+          <p class="mt-1 text-xs font-bold text-gris-topo">Cruelty-Free</p>
+        </div>
+      </div>
+
+      <div class="mt-12">
+        <Boton href="/#productos" variant="primary">
+          Explorar Productos
+        </Boton>
+      </div>
+    </div>
+  </section>
+</Layout>

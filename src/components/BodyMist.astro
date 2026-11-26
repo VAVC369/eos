@@ -1,0 +1,111 @@
+---
+/*
+  Catálogo de Brumas Corporales (250 ml).
+  Utiliza Seccion, Boton y las imágenes de src/assets/.
+*/
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+import Seccion from "./ui/Seccion.astro";
+import Boton from "./ui/Boton.astro";
+
+import mistVanilla from "../assets/bodym1.jpeg";
+import mistCoconut from "../assets/bodym2.jpeg";
+import mistFresh from "../assets/bodym3.jpeg";
+
+interface Mist {
+  id: string;
+  nombre: string;
+  descripcion: string;
+  volumen: string;
+  etiqueta: string;
+  badgeBg: string;
+  imagen: ImageMetadata;
+}
+
+const coleccionMists: Mist[] = [
+  {
+    id: "vanilla-cashmere-mist",
+    nombre: "Vanilla Cashmere Mist",
+    descripcion:
+      "Bruma cálida y dulce con notas de vainilla batida y caramelo suave para prolongar la sensación de confort.",
+    volumen: "250 ml",
+    etiqueta: "Larga duración",
+    badgeBg: "bg-lavanda",
+    imagen: mistVanilla,
+  },
+  {
+    id: "coconut-waters-mist",
+    nombre: "Coconut Waters Mist",
+    descripcion:
+      "Frescura tropical instantánea con notas de agua de coco y flor de hibisco ideal para después de la ducha.",
+    volumen: "250 ml",
+    etiqueta: "Ultra refrescante",
+    badgeBg: "bg-petalo",
+    imagen: mistCoconut,
+  },
+  {
+    id: "fresh-and-cozy-mist",
+    nombre: "Fresh & Cozy Mist",
+    descripcion:
+      "Aroma limpio y reconfortante con notas suaves de algodón fresco, rocío matinal y pétalos blancos.",
+    volumen: "250 ml",
+    etiqueta: "Aroma limpio",
+    badgeBg: "bg-petalo",
+    imagen: mistFresh,
+  },
+];
+---
+
+<Seccion
+  id="mists"
+  etiqueta="Nueva Colección"
+  titulo="Body Mists & Brumas Corporales"
+>
+  <p class="max-w-2xl text-base text-gris-topo md:text-lg">
+    Fragancias ligeras y aireadas enriquecidas con extractos botánicos. Diseñadas para perfumar y refrescar tu piel durante todo el día sin dejar sensación pegajosa.
+  </p>
+
+  <div class="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+    {
+      coleccionMists.map((mist) => (
+        <article class="card-hover flex flex-col justify-between rounded-3xl border-3 border-tinta bg-blanco p-6 shadow-duro">
+          <div>
+            <div class="relative overflow-hidden rounded-2xl border-2 border-tinta bg-hueso p-4">
+              <span
+                class:list={[
+                  "absolute top-3 left-3 rounded-full border border-tinta px-3 py-1 text-xs font-bold text-tinta",
+                  mist.badgeBg,
+                ]}
+              >
+                {mist.etiqueta}
+              </span>
+              <Image
+                src={mist.imagen}
+                alt={`Frasco de bruma corporal eos ${mist.nombre}`}
+                class="block h-52 w-full object-contain"
+              />
+            </div>
+
+            <div class="mt-6">
+              <h3 class="text-2xl font-bold tracking-tight text-tinta">
+                {mist.nombre}
+              </h3>
+              <p class="mt-3 text-sm leading-relaxed text-gris-topo">
+                {mist.descripcion}
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-8 flex items-center justify-between border-t border-tinta/10 pt-5">
+            <span class="text-xs font-bold text-gris-topo">
+              {mist.volumen}
+            </span>
+            <Boton href={`#${mist.id}`} variant="primary">
+              Comprar
+            </Boton>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</Seccion>

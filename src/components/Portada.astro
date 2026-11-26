@@ -1,0 +1,63 @@
+---
+/*
+  Portada de inicio: contiene el único <h1> de la página de inicio.
+  Apunta a la imagen existente en src/assets/imagenprincipaleos.jpg.
+*/
+import { Image } from "astro:assets";
+import Boton from "./ui/Boton.astro";
+import fotoHero from "../assets/imagenprincipaleos.jpg";
+---
+
+<section
+  id="inicio"
+  class="relative mx-auto max-w-7xl overflow-hidden px-6 pt-32 pb-16 md:pt-40 md:pb-24 animate-fade-in-up"
+>
+  <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
+    <div class="flex flex-col items-start gap-6 text-left">
+      <span
+        class="inline-block rounded-full border border-acento/30 bg-petalo px-4 py-1.5 text-xs font-bold tracking-wide text-tinta shadow-sm md:text-sm"
+      >
+        ✨ Cuidado Corporal & Hidratación
+      </span>
+
+      <h1
+        class="text-4xl leading-[1.15] font-extrabold tracking-tight text-tinta sm:text-5xl lg:text-6xl"
+      >
+        Siente la suavidad <span class="text-acento">natural</span> en tu piel.
+      </h1>
+
+      <p
+        class="max-w-xl text-base leading-relaxed font-normal text-gris-topo sm:text-lg"
+      >
+        Cremas corporales enriquecidas con aceites naturales y manteca de karité. Nutrición profunda de rápida absorción con aromas deliciosos en un diseño tan suave como se siente.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-4 pt-2">
+        <Boton href="#productos" variant="primary">
+          Descubrir Colección
+        </Boton>
+        <Boton href="/ingredientes" variant="secondary">
+          Conocer Ingredientes
+        </Boton>
+      </div>
+    </div>
+
+    <div class="relative flex items-center justify-center">
+      <div
+        class="absolute -z-10 h-72 w-72 -translate-y-4 transform rounded-full bg-lavanda/40 blur-3xl sm:h-96 sm:w-96"
+      >
+      </div>
+
+      <div
+        class="card-hover relative overflow-hidden rounded-[2.5rem] border-3 border-tinta bg-blanco shadow-duro"
+      >
+        <Image
+          src={fotoHero}
+          alt="Crema corporal eos Vanilla Cashmere con textura suave e hidratación 24 horas"
+          class="block h-auto max-h-125 w-full object-cover"
+          loading="eager"
+        />
+      </div>
+    </div>
+  </div>
+</section>

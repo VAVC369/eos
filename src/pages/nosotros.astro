@@ -1,0 +1,188 @@
+---
+/*
+  Página Sobre Nosotros y Sostenibilidad de eos.
+  Título, meta descripción y sección con la imagen nosotroseos.jpeg.
+*/
+import Layout from "../layouts/Layout.astro";
+import Boton from "../components/ui/Boton.astro";
+import { Image } from "astro:assets";
+
+import texturaMarca from "../assets/nosotroseos.jpeg";
+
+const seoTitle = "Nosotros y Sostenibilidad | eos. Evolution of Smooth";
+const seoDescription =
+  "Descubre eos: cremas corporales y body mists con manteca de karité 100% natural. Hidratación profunda por 24 horas y aromas envolventes para una piel suave.";
+
+interface Pilar {
+  icono: string;
+  titulo: string;
+  descripcion: string;
+}
+
+const pilares: Pilar[] = [
+  {
+    icono: "✨",
+    titulo: "Diseño Sensorial & Ergonómico",
+    descripcion:
+      "Creemos que el cuidado personal debe sentirse tan bien en tus manos como en tu piel. Desde la icónica forma suave y redondeada de nuestros envases hasta texturas de absorción inmediata, cada detalle está pensado para hacer del cuidado diario una experiencia placentera.",
+  },
+  {
+    icono: "🌍",
+    titulo: "Sostenibilidad & Abastecimiento Ético",
+    descripcion:
+      "Nuestra manteca de karité 100% natural proviene de cosechas silvestres sostenibles en África Occidental, apoyando directamente el empoderamiento económico de miles de mujeres recolectoras y protegiendo los ecosistemas locales.",
+  },
+  {
+    icono: "🐰",
+    titulo: "Belleza Limpia & Sin Crueldad",
+    descripcion:
+      "Estamos orgullosamente certificados por Leaping Bunny. Todas nuestras fórmulas son libres de crueldad animal, parabenos, ftalatos y gluten, probadas dermatológicamente y aptas incluso para las pieles más sensibles.",
+  },
+  {
+    icono: "🌸",
+    titulo: "Fragancias que Alegran tu Día",
+    descripcion:
+      "Transformamos rutinas ordinarias en momentos de alegría con combinaciones aromáticas deliciosas (desde vainilla cálida hasta coco fresco) que acompañan tu día con una sensación continua de bienestar.",
+  },
+];
+---
+
+<Layout title={seoTitle} description={seoDescription}>
+  <section class="border-b-3 border-tinta animate-fade-in-up">
+    <div class="mx-auto max-w-7xl px-6 pt-32 pb-16 md:pt-40 md:pb-24">
+      <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        <div class="flex flex-col items-start gap-6 text-left">
+          <span
+            class="inline-block rounded-full border border-acento/30 bg-petalo px-4 py-1.5 text-xs font-bold tracking-wide text-tinta shadow-sm md:text-sm"
+          >
+            💖 Evolution of Smooth
+          </span>
+
+          <h1 class="text-4xl leading-[1.15] font-extrabold tracking-tight text-tinta sm:text-5xl lg:text-6xl">
+            Nuestra Esencia: Evolution of Smooth
+          </h1>
+
+          <p class="max-w-xl text-base leading-relaxed text-tinta/90 sm:text-lg">
+            En eos nacimos con una misión simple: transformar las rutinas aburridas de cuidado de la piel en pequeños rituales sensoriales llenos de color, aromas irresistibles y nutrición profunda.
+          </p>
+
+          <p class="max-w-xl text-base leading-relaxed text-gris-topo">
+            Apostamos por ingredientes reales, envases ergonómicos que se adaptan naturalmente a la palma de tu mano y fórmulas que respetan tu cuerpo y el planeta mediante prácticas sostenibles comprobadas.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <Boton href="/#productos" variant="primary">
+              Conocer Productos
+            </Boton>
+            <Boton href="/ingredientes" variant="secondary">
+              Nuestros Ingredientes
+            </Boton>
+          </div>
+        </div>
+
+        <div class="relative flex items-center justify-center">
+          <div
+            class="absolute -z-10 h-72 w-72 -translate-y-4 transform rounded-full bg-lavanda/40 blur-3xl sm:h-96 sm:w-96"
+          >
+          </div>
+
+          <div
+            class="card-hover relative overflow-hidden rounded-[2.5rem] border-3 border-tinta bg-blanco shadow-duro"
+          >
+            <Image
+              src={texturaMarca}
+              alt="Textura suave y filosofía de cuidado natural de la marca eos"
+              class="block h-auto max-h-125 w-full object-cover"
+              loading="eager"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-b-3 border-tinta bg-blanco">
+    <div class="mx-auto max-w-7xl px-6 py-16 md:py-20">
+      <div class="grid grid-cols-2 gap-6 md:grid-cols-4 text-center">
+        <div class="rounded-3xl border-3 border-tinta bg-hueso p-6 shadow-duro">
+          <p class="text-3xl font-extrabold text-tinta md:text-5xl">100%</p>
+          <p class="mt-2 text-xs font-bold uppercase tracking-wider text-acento">
+            Karité natural
+          </p>
+          <p class="mt-1 text-xs text-gris-topo">Cosecha silvestre y sostenible</p>
+        </div>
+
+        <div class="rounded-3xl border-3 border-tinta bg-hueso p-6 shadow-duro">
+          <p class="text-3xl font-extrabold text-tinta md:text-5xl">24h</p>
+          <p class="mt-2 text-xs font-bold uppercase tracking-wider text-acento">
+            Hidratación
+          </p>
+          <p class="mt-1 text-xs text-gris-topo">Comprobada dermatológicamente</p>
+        </div>
+
+        <div class="rounded-3xl border-3 border-tinta bg-hueso p-6 shadow-duro">
+          <p class="text-3xl font-extrabold text-tinta md:text-5xl">0%</p>
+          <p class="mt-2 text-xs font-bold uppercase tracking-wider text-acento">
+            Crueldad animal
+          </p>
+          <p class="mt-1 text-xs text-gris-topo">Certificación Leaping Bunny</p>
+        </div>
+
+        <div class="rounded-3xl border-3 border-tinta bg-hueso p-6 shadow-duro">
+          <p class="text-3xl font-extrabold text-tinta md:text-5xl">+15M</p>
+          <p class="mt-2 text-xs font-bold uppercase tracking-wider text-acento">
+            Pieles suaves
+          </p>
+          <p class="mt-1 text-xs text-gris-topo">Alrededor del mundo</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-b-3 border-tinta">
+    <div class="mx-auto max-w-7xl px-6 py-20 md:py-28">
+      <div class="text-center">
+        <p class="text-xs font-bold tracking-widest text-gris-topo uppercase">
+          Nuestra Promesa
+        </p>
+        <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-tinta md:text-5xl">
+          Los 4 Pilares de la Experiencia eos
+        </h2>
+        <p class="mx-auto mt-4 max-w-2xl text-base text-gris-topo md:text-lg">
+          Creemos que el verdadero autocuidado combina efectividad comprobada con el placer de consentir tus sentidos.
+        </p>
+      </div>
+
+      <div class="mt-14 grid grid-cols-1 gap-8 md:grid-cols-2">
+        {
+          pilares.map((pilar) => (
+            <article class="card-hover flex flex-col justify-between rounded-3xl border-3 border-tinta bg-blanco p-8 shadow-duro">
+              <div>
+                <span
+                  class="flex h-14 w-14 items-center justify-center rounded-2xl border-2 border-tinta bg-hueso text-2xl shadow-sm"
+                  aria-hidden="true"
+                >
+                  {pilar.icono}
+                </span>
+
+                <h3 class="mt-6 text-2xl font-bold tracking-tight text-tinta">
+                  {pilar.titulo}
+                </h3>
+
+                <p class="mt-4 text-base leading-relaxed text-gris-topo">
+                  {pilar.descripcion}
+                </p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="mt-16 text-center">
+        <Boton href="/#productos" variant="primary">
+          Explorar Toda la Colección
+        </Boton>
+      </div>
+    </div>
+  </section>
+</Layout>

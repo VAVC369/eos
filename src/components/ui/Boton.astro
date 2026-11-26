@@ -1,0 +1,33 @@
+---
+/*
+  Botón reutilizable estilo píldora con microinteracción de escala suave.
+*/
+interface Props {
+  href?: string;
+  variant?: "primary" | "secondary";
+  type?: "button" | "submit";
+  class?: string;
+}
+
+const { href, variant = "primary", type = "button", class: className = "" } = Astro.props;
+
+const base =
+  "inline-flex items-center justify-center gap-2 rounded-full border-2 border-tinta px-6 py-2.5 font-sans text-sm font-bold tracking-wide shadow-duro btn-hover cursor-pointer";
+
+const variants = {
+  primary: "bg-acento text-tinta hover:bg-acento/90",
+  secondary: "bg-petalo text-tinta hover:bg-lavanda/70",
+};
+---
+
+{
+  href ? (
+    <a href={href} class:list={[base, variants[variant], className]}>
+      <slot />
+    </a>
+  ) : (
+    <button type={type} class:list={[base, variants[variant], className]}>
+      <slot />
+    </button>
+  )
+}
