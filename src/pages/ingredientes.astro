@@ -64,7 +64,7 @@ const ingredientes: Ingrediente[] = [
 
 <Layout title={seoTitle} description={seoDescription}>
   <!-- Encabezado con el único H1 de la página -->
-  <section class="border-b-3 border-tinta animate-fade-in-up">
+  <section class="animate-fade-in-up border-b-3 border-tinta">
     <div class="mx-auto max-w-7xl px-6 pt-32 pb-16 md:pt-40 md:pb-24">
       <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
         <div class="flex flex-col items-start gap-6 text-left">
@@ -74,18 +74,19 @@ const ingredientes: Ingrediente[] = [
             🌱 Belleza Limpia & Consciente
           </span>
 
-          <h1 class="text-4xl leading-[1.15] font-extrabold tracking-tight text-tinta sm:text-5xl lg:text-6xl">
+          <h1
+            class="text-4xl leading-[1.15] font-extrabold tracking-tight text-tinta sm:text-5xl lg:text-6xl"
+          >
             Ingredientes Naturales que Nutren tu Piel
           </h1>
 
           <p class="max-w-xl text-base leading-relaxed text-gris-topo sm:text-lg">
-            Formulamos con mantecas y aceites botánicos puros de origen ético. Cada ingrediente cumple una función específica para proteger y consentir tu cuerpo día tras día.
+            Formulamos con mantecas y aceites botánicos puros de origen ético. Cada ingrediente
+            cumple una función específica para proteger y consentir tu cuerpo día tras día.
           </p>
 
           <div class="flex flex-wrap items-center gap-4 pt-2">
-            <Boton href="/#productos" variant="primary">
-              Ver Colección de Cremas
-            </Boton>
+            <Boton href="/#productos" variant="primary"> Ver Colección de Cremas </Boton>
           </div>
         </div>
 
@@ -119,7 +120,10 @@ const ingredientes: Ingrediente[] = [
             <article class="card-hover flex flex-col justify-between rounded-3xl border-3 border-tinta bg-blanco p-6 shadow-duro sm:p-8">
               <div>
                 <div class="flex items-center justify-between">
-                  <span class="flex h-14 w-14 items-center justify-center rounded-2xl border-2 border-tinta bg-hueso text-2xl shadow-sm" aria-hidden="true">
+                  <span
+                    class="flex h-14 w-14 items-center justify-center rounded-2xl border-2 border-tinta bg-hueso text-2xl shadow-sm"
+                    aria-hidden="true"
+                  >
                     {item.icono}
                   </span>
                   <span
@@ -136,9 +140,7 @@ const ingredientes: Ingrediente[] = [
                   <p class="text-xs font-bold tracking-wider text-gris-topo uppercase">
                     {item.origen}
                   </p>
-                  <h2 class="mt-2 text-2xl font-bold tracking-tight text-tinta">
-                    {item.nombre}
-                  </h2>
+                  <h2 class="mt-2 text-2xl font-bold tracking-tight text-tinta">{item.nombre}</h2>
                   <p class="mt-3 text-sm leading-relaxed text-gris-topo sm:text-base">
                     {item.descripcion}
                   </p>
@@ -158,9 +160,7 @@ const ingredientes: Ingrediente[] = [
   <!-- Estándar eos de 4 garantías -->
   <section class="border-b-3 border-tinta bg-blanco">
     <div class="mx-auto max-w-5xl px-6 py-16 text-center md:py-24">
-      <p class="text-xs font-bold tracking-widest text-acento uppercase">
-        Garantía eos
-      </p>
+      <p class="text-xs font-bold tracking-widest text-acento uppercase">Garantía eos</p>
       <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-tinta md:text-5xl">
         Compromiso de Pureza Total
       </h2>
@@ -185,9 +185,7 @@ const ingredientes: Ingrediente[] = [
       </div>
 
       <div class="mt-12">
-        <Boton href="/#productos" variant="primary">
-          Explorar Productos
-        </Boton>
+        <Boton href="/#productos" variant="primary"> Explorar Productos </Boton>
       </div>
     </div>
   </section>

@@ -5,7 +5,7 @@
 import Boton from "./ui/Boton.astro";
 ---
 
-<header class="fixed top-4 left-1/2 z-50 w-[92%] max-w-6xl -translate-x-1/2 animate-fade-in-up">
+<header class="animate-fade-in-up fixed top-4 left-1/2 z-50 w-[92%] max-w-6xl -translate-x-1/2">
   <nav
     aria-label="Navegación principal"
     class="flex items-center justify-between rounded-full border-2 border-tinta bg-blanco/90 px-6 py-3 shadow-duro backdrop-blur-md transition-all duration-300"
@@ -19,24 +19,14 @@ import Boton from "./ui/Boton.astro";
     </a>
 
     <div class="hidden items-center gap-7 text-sm font-bold text-tinta md:flex">
-      <a href="/#productos" class="transition-colors hover:text-acento">
-        Productos
-      </a>
-      <a href="/#mists" class="transition-colors hover:text-acento">
-        Body Mists
-      </a>
-      <a href="/ingredientes" class="transition-colors hover:text-acento">
-        Ingredientes
-      </a>
-      <a href="/nosotros" class="transition-colors hover:text-acento">
-        Nosotros
-      </a>
+      <a href="/#productos" class="transition-colors hover:text-acento"> Productos </a>
+      <a href="/#mists" class="transition-colors hover:text-acento"> Body Mists </a>
+      <a href="/ingredientes" class="transition-colors hover:text-acento"> Ingredientes </a>
+      <a href="/nosotros" class="transition-colors hover:text-acento"> Nosotros </a>
     </div>
 
     <div class="hidden md:block">
-      <Boton href="/#productos" variant="primary">
-        Comprar
-      </Boton>
+      <Boton href="/#productos" variant="primary"> Comprar </Boton>
     </div>
 
     <button
@@ -53,16 +43,14 @@ import Boton from "./ui/Boton.astro";
           stroke-linecap="round"
           stroke-linejoin="round"
           stroke-width="2"
-          d="M4 6h16M4 12h16M4 18h16"
-        ></path>
+          d="M4 6h16M4 12h16M4 18h16"></path>
         <path
           id="icon-close"
           class="hidden"
           stroke-linecap="round"
           stroke-linejoin="round"
           stroke-width="2"
-          d="M6 18L18 6M6 6l12 12"
-        ></path>
+          d="M6 18L18 6M6 6l12 12"></path>
       </svg>
     </button>
   </nav>
@@ -88,9 +76,7 @@ import Boton from "./ui/Boton.astro";
         Nosotros
       </a>
       <div class="pt-2">
-        <Boton href="/#productos" variant="primary">
-          Comprar
-        </Boton>
+        <Boton href="/#productos" variant="primary"> Comprar </Boton>
       </div>
     </nav>
   </div>

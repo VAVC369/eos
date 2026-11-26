@@ -7,29 +7,29 @@
 @import "tailwindcss";
 
 :root {
-  --color-hueso: #FFF9F6;
-  --color-tinta: #2D2628;
-  --color-acento: #FF7B9C;
-  --color-blanco: #FFFFFF;
-  --color-lavanda: #D8CCF0;
-  --color-petalo: #FDE8EE;
-  --color-gris-topo: #6E6568;
+  --color-hueso: #fff9f6;
+  --color-tinta: #2d2628;
+  --color-acento: #ff7b9c;
+  --color-blanco: #ffffff;
+  --color-lavanda: #d8ccf0;
+  --color-petalo: #fde8ee;
+  --color-gris-topo: #6e6568;
 }
 
 @theme {
-  --color-hueso: #FFF9F6;
-  --color-tinta: #2D2628;
-  --color-acento: #FF7B9C;
-  --color-blanco: #FFFFFF;
-  --color-lavanda: #D8CCF0;
-  --color-petalo: #FDE8EE;
-  --color-gris-topo: #6E6568;
+  --color-hueso: #fff9f6;
+  --color-tinta: #2d2628;
+  --color-acento: #ff7b9c;
+  --color-blanco: #ffffff;
+  --color-lavanda: #d8ccf0;
+  --color-petalo: #fde8ee;
+  --color-gris-topo: #6e6568;
 
   --font-sans: "Nunito", system-ui, -apple-system, sans-serif;
   --font-mono: "Nunito", ui-monospace, monospace;
 
-  --shadow-duro: 4px 4px 0 0 #2D2628;
-  --shadow-duro-lg: 8px 8px 0 0 #2D2628;
+  --shadow-duro: 4px 4px 0 0 #2d2628;
+  --shadow-duro-lg: 8px 8px 0 0 #2d2628;
 }
 
 /* Estilos base en CSS estándar */
@@ -75,7 +75,9 @@ h3 {
 }
 
 .card-hover {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .card-hover:hover {
@@ -83,7 +85,10 @@ h3 {
 }
 
 .btn-hover {
-  transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+  transition:
+    transform 0.25s ease,
+    background-color 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .btn-hover:hover {

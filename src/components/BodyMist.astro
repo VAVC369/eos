@@ -56,13 +56,10 @@ const coleccionMists: Mist[] = [
 ];
 ---
 
-<Seccion
-  id="mists"
-  etiqueta="Nueva Colección"
-  titulo="Body Mists & Brumas Corporales"
->
+<Seccion id="mists" etiqueta="Nueva Colección" titulo="Body Mists & Brumas Corporales">
   <p class="max-w-2xl text-base text-gris-topo md:text-lg">
-    Fragancias ligeras y aireadas enriquecidas con extractos botánicos. Diseñadas para perfumar y refrescar tu piel durante todo el día sin dejar sensación pegajosa.
+    Fragancias ligeras y aireadas enriquecidas con extractos botánicos. Diseñadas para perfumar y
+    refrescar tu piel durante todo el día sin dejar sensación pegajosa.
   </p>
 
   <div class="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
@@ -87,19 +84,13 @@ const coleccionMists: Mist[] = [
             </div>
 
             <div class="mt-6">
-              <h3 class="text-2xl font-bold tracking-tight text-tinta">
-                {mist.nombre}
-              </h3>
-              <p class="mt-3 text-sm leading-relaxed text-gris-topo">
-                {mist.descripcion}
-              </p>
+              <h3 class="text-2xl font-bold tracking-tight text-tinta">{mist.nombre}</h3>
+              <p class="mt-3 text-sm leading-relaxed text-gris-topo">{mist.descripcion}</p>
             </div>
           </div>
 
           <div class="mt-8 flex items-center justify-between border-t border-tinta/10 pt-5">
-            <span class="text-xs font-bold text-gris-topo">
-              {mist.volumen}
-            </span>
+            <span class="text-xs font-bold text-gris-topo">{mist.volumen}</span>
             <Boton href={`#${mist.id}`} variant="primary">
               Comprar
             </Boton>
