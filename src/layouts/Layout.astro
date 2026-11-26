@@ -14,8 +14,9 @@ interface Props {
 }
 
 const { title, description = "Sitio creado con Astro, Tailwind CSS y Motion." } = Astro.props;
-const urlPagina = new URL(Astro.url.pathname, Astro.site).href;
-const imagenOG = new URL("/og.jpg", Astro.site).href;
+const baseSite = Astro.site ?? "https://eos.pages.dev";
+const urlPagina = new URL(Astro.url.pathname, baseSite).href;
+const imagenOG = new URL("/og.jpeg", baseSite).href;
 ---
 
 <!doctype html>
